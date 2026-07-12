@@ -103,10 +103,11 @@ wifi_error wifi_get_rtt_capabilities_v3(wifi_interface_handle iface,
      */
     lowiWifiHalApi = getLowiCallbackTable(
                 ONE_SIDED_RANGING_SUPPORTED|DUAL_SIDED_RANGING_SUPPORED);
-    if (lowiWifiHalApi == NULL ||
+    if (lowiWifiHalApi == NULL || lowiInterfaceVersion < 3 ||
         lowiWifiHalApi->get_rtt_capabilities_v3 == NULL) {
-        ALOGE("wifi_get_rtt_capabilities_v3: getLowiCallbackTable returned NULL or "
-            "the function pointer is NULL. Exit.");
+        ALOGE("wifi_get_rtt_capabilities_v3: getLowiCallbackTable returned NULL, "
+            "lowi interface version %u is too old or "
+            "the function pointer is NULL. Exit.", lowiInterfaceVersion);
         return WIFI_ERROR_NOT_SUPPORTED;
     }
 
@@ -142,10 +143,11 @@ wifi_error wifi_get_rtt_capabilities_v4(wifi_interface_handle iface,
      */
     lowiWifiHalApi = getLowiCallbackTable(
                 ONE_SIDED_RANGING_SUPPORTED|DUAL_SIDED_RANGING_SUPPORED);
-    if (lowiWifiHalApi == NULL ||
+    if (lowiWifiHalApi == NULL || lowiInterfaceVersion < 4 ||
         lowiWifiHalApi->get_rtt_capabilities_v4 == NULL) {
-        ALOGE("wifi_get_rtt_capabilities_v4: getLowiCallbackTable returned NULL or "
-            "the function pointer is NULL. Exit.");
+        ALOGE("wifi_get_rtt_capabilities_v4: getLowiCallbackTable returned NULL, "
+            "lowi interface version %u is too old or "
+            "the function pointer is NULL. Exit.", lowiInterfaceVersion);
         return WIFI_ERROR_NOT_SUPPORTED;
     }
 
@@ -282,10 +284,11 @@ wifi_error wifi_rtt_range_request_v3(wifi_request_id id,
      */
     lowiWifiHalApi = getLowiCallbackTable(
                     ONE_SIDED_RANGING_SUPPORTED|DUAL_SIDED_RANGING_SUPPORED);
-    if (lowiWifiHalApi == NULL ||
+    if (lowiWifiHalApi == NULL || lowiInterfaceVersion < 3 ||
         lowiWifiHalApi->rtt_range_request_v3 == NULL) {
-        ALOGE("wifi_rtt_range_request_v3: getLowiCallbackTable returned NULL or "
-            "the function pointer is NULL. Exit.");
+        ALOGE("wifi_rtt_range_request_v3: getLowiCallbackTable returned NULL, "
+            "lowi interface version %u is too old or "
+            "the function pointer is NULL. Exit.", lowiInterfaceVersion);
         return WIFI_ERROR_NOT_SUPPORTED;
     }
 
@@ -353,10 +356,11 @@ wifi_error wifi_rtt_range_request_v4(wifi_request_id id,
      */
     lowiWifiHalApi = getLowiCallbackTable(
                     ONE_SIDED_RANGING_SUPPORTED|DUAL_SIDED_RANGING_SUPPORED);
-    if (lowiWifiHalApi == NULL ||
+    if (lowiWifiHalApi == NULL || lowiInterfaceVersion < 4 ||
         lowiWifiHalApi->rtt_range_request_v4 == NULL) {
-        ALOGE("wifi_rtt_range_request_v4: getLowiCallbackTable returned NULL or "
-            "the function pointer is NULL. Exit.");
+        ALOGE("wifi_rtt_range_request_v4: getLowiCallbackTable returned NULL, "
+            "lowi interface version %u is too old or "
+            "the function pointer is NULL. Exit.", lowiInterfaceVersion);
         return WIFI_ERROR_NOT_SUPPORTED;
     }
 

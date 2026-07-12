@@ -246,6 +246,8 @@ u8 get_rssi(u8 rssi_wo_noise_floor)
 lowi_cb_table_t *LowiWifiHalApi = NULL;
 /* LowiSupportedCapabilities read */
 u32 lowiSupportedCapabilities = 0;
+/* Major version of the LOWI interface reported by the lowi lib, 0 if not reported */
+u16 lowiInterfaceVersion = 0;
 
 int compareLowiVersion(u16 major, u16 minor, u16 micro)
 {
@@ -338,6 +340,7 @@ wifi_error fetchLowiCbTableAndCapabilities(lowi_cb_table_t **lowi_wifihal_api,
             retVal = WIFI_ERROR_NOT_SUPPORTED;
             goto cleanup;
         }
+        lowiInterfaceVersion = lowiMajorVersion;
     }
     else {
         ALOGV("%s: lowi_wifihal_get_lowi_version not present",
